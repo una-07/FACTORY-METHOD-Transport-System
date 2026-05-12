@@ -1,0 +1,49 @@
+#include <iostream>
+using namespace std;
+
+class Transport {
+public:
+    virtual void deliver() = 0;
+};
+
+class Truck : public Transport {
+public:
+    void deliver() override {
+        cout << "Truck delivery" << endl;
+    }
+};
+
+class Ship : public Transport {
+public:
+    void deliver() override {
+        cout << "Ship delivery" << endl;
+    }
+};
+
+class TransportFactory {
+
+public:
+
+    static Transport* create(string type) {
+
+        if(type == "truck")
+            return new Truck();
+
+        else if(type == "ship")
+            return new Ship();
+
+        return nullptr;
+    }
+};
+
+int main() {
+
+    Transport* t1 =
+        TransportFactory::create("truck");
+
+    t1->deliver();
+
+    delete t1;
+
+    return 0;
+}
